@@ -1,7 +1,7 @@
 apply plugin: 'com.android.library'
-apply plugin: 'maven-publish'
 
 android {
+    namespace 'com.termux.view'
     compileSdkVersion project.properties.compileSdkVersion.toInteger()
 
     dependencies {
@@ -34,20 +34,7 @@ dependencies {
 
 task sourceJar(type: Jar) {
     from android.sourceSets.main.java.srcDirs
-    classifier "sources"
+    archiveClassifier = "sources"
 }
 
-afterEvaluate {
-    publishing {
-        publications {
-            // Creates a Maven publication called "release".
-            release(MavenPublication) {
-                from components.release
-                groupId = 'com.termux'
-                artifactId = 'terminal-view'
-                version = '0.118.0'
-                artifact(sourceJar)
-            }
-        }
-    }
-}
+// maven-publish block removed for local multi-module integration
