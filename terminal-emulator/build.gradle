@@ -1,7 +1,8 @@
 apply plugin: 'com.android.library'
 
 android {
-    namespace 'com.termux.terminal'
+    namespace "com.termux.emulator"
+
     compileSdkVersion project.properties.compileSdkVersion.toInteger()
     ndkVersion = System.getenv("JITPACK_NDK_VERSION") ?: project.properties.ndkVersion
 
@@ -41,6 +42,7 @@ android {
     testOptions {
         unitTests.returnDefaultValues = true
     }
+
 }
 
 tasks.withType(Test) {
@@ -50,7 +52,8 @@ tasks.withType(Test) {
 }
 
 dependencies {
-    testImplementation 'junit:junit:4.13.2'
+    implementation "androidx.annotation:annotation:1.9.0"
+    testImplementation "junit:junit:4.13.2"
 }
 
 task sourceJar(type: Jar) {
@@ -58,4 +61,3 @@ task sourceJar(type: Jar) {
     archiveClassifier = "sources"
 }
 
-// maven-publish block removed for local multi-module integration
